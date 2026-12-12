@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/software_jobs/__init__.py
+src/software_jobs/checksum.py
+src/software_jobs/config.py
+src/software_jobs/transform.py
+src/software_jobs_dashboard.egg-info/PKG-INFO
+src/software_jobs_dashboard.egg-info/SOURCES.txt
+src/software_jobs_dashboard.egg-info/dependency_links.txt
+src/software_jobs_dashboard.egg-info/requires.txt
+src/software_jobs_dashboard.egg-info/top_level.txt
+tests/test_checksum.py
+tests/test_transform.py

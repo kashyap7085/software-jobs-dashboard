@@ -1,0 +1,10 @@
+pandas>=2.2
+pandera>=0.20
+pydantic>=2.7
+pydantic-settings>=2.3
+
+[dev]
+pytest>=8
+ruff>=0.5
+bandit>=1.7
+pip-audit>=2.7

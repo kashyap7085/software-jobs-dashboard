@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: software-jobs-dashboard
+Version: 0.1.0
+Summary: End-to-end software job market analytics pipeline
+Requires-Python: >=3.11
+Requires-Dist: pandas>=2.2
+Requires-Dist: pandera>=0.20
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pydantic-settings>=2.3
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+Requires-Dist: bandit>=1.7; extra == "dev"
+Requires-Dist: pip-audit>=2.7; extra == "dev"
