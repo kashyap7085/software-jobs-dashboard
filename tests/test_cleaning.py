@@ -7,13 +7,17 @@ from software_jobs.cleaning import clean_record, clean_salary_pair
 
 def _raw(**overrides):
     base = {
-        "job_id": "J1", "posted_date": "2024-03-15", "job_title": "software engineer",
-        "company": "Acme", "city": "nyc", "state": "NY", "work_setup": "remote",
+        "job_id": "J1", "posted_date": "2024-03-15", "job_title": "Software Engineer",
+        "company": "Acme", "city": "New York", "state": "NY", "work_setup": "Remote",
         "experience_level": "Mid", "skills": "Python; SQL", "min_salary": "150000",
         "max_salary": "170000", "salary_period": "Yearly", "source": "linkedin",
     }
     base.update(overrides)
     return base
+
+
+def _flags(out):
+    return set(out["quality_flags"].split(";")) - {""}
 
 
 def test_hourly_rate_is_converted():
@@ -39,7 +43,11 @@ def test_missing_salary_is_flagged_not_guessed():
     assert "salary_incomplete" in flags
 
 
-def test_clean_record_standardizes_messy_values():
+def test_clean_input_has_no_flags():
+    assert clean_record(_raw())["quality_flags"] == ""
+
+
+def test_messy_values_are_standardized_and_flagged():
     out = clean_record(_raw(
         job_id=" J000001 ", posted_date="03/15/2024", job_title="backend enginer",
         company="", city="nyc", state="New York ", work_setup="on-site",
@@ -56,20 +64,23 @@ def test_clean_record_standardizes_messy_values():
     assert out["skills"] == "Python; SQL; Docker; AWS"
     assert out["max_salary"] == 190000
     assert out["source"] == "indeed"
-    assert out["quality_flags"] == "company_missing"
+    assert {
+        "company_missing", "title_normalized", "date_reformatted", "city_normalized",
+        "state_normalized", "work_setup_normalized", "skills_reformatted",
+        "source_normalized",
+    } <= _flags(out)
 
 
 def test_unmapped_city_is_flagged():
-    assert "city_unmapped" in clean_record(_raw(city="Gotham"))["quality_flags"]
+    assert "city_unmapped" in _flags(clean_record(_raw(city="Gotham")))
 
 
 def test_unparseable_date_is_flagged():
     out = clean_record(_raw(posted_date="not a date"))
     assert out["posted_date"] == ""
-    assert "date_unparseable" in out["quality_flags"]
+    assert "date_unparseable" in _flags(out)
 
 
 def test_clean_record_passes_clean_schema():
     df = pd.DataFrame([clean_record(_raw())], columns=CLEAN_COLUMNS)
     CLEAN_SCHEMA.validate(df)
-

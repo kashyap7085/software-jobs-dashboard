@@ -1,4 +1,4 @@
-﻿"""Row-level cleaning rules. Every fix is recorded in quality_flags, never silent."""
+﻿"""Row-level cleaning rules. Every change, including normalizations, is recorded in quality_flags."""
 
 import re
 
@@ -100,6 +100,7 @@ def clean_record(rec: dict) -> dict:
     """Clean one raw row (all values as strings) and return the cleaned row as a dict."""
     flags: set[str] = set()
 
+    raw_date = str(rec["posted_date"]).strip()
     ts = parse_posted_date(rec["posted_date"])
     if pd.isna(ts):
         posted, year, quarter = "", pd.NA, ""
@@ -108,10 +109,15 @@ def clean_record(rec: dict) -> dict:
         posted = ts.strftime("%Y-%m-%d")
         year = ts.year
         quarter = f"Q{(ts.month - 1) // 3 + 1}"
+        if raw_date != posted:
+            flags.add("date_reformatted")
 
-    title = _clean_text(rec["job_title"])
+    raw_title = str(rec["job_title"])
+    title = _clean_text(raw_title)
     if title:
         job_title = standardize_title(title)
+        if job_title != raw_title:
+            flags.add("title_normalized")
     else:
         job_title = "Unknown"
         flags.add("title_missing")
@@ -124,26 +130,42 @@ def clean_record(rec: dict) -> dict:
     city, city_ok = resolve_city(rec["city"])
     if not city_ok:
         flags.add("city_unmapped")
+    elif city != str(rec["city"]):
+        flags.add("city_normalized")
+
     state, state_ok = resolve_state(rec["state"])
     if not state_ok:
         flags.add("state_unmapped")
+    elif state != str(rec["state"]):
+        flags.add("state_normalized")
 
-    work_setup = standardize_work_setup(rec["work_setup"])
+    raw_setup = str(rec["work_setup"])
+    work_setup = standardize_work_setup(raw_setup)
     if work_setup == "Unknown":
         flags.add("work_setup_unknown")
+    elif work_setup != raw_setup:
+        flags.add("work_setup_normalized")
 
     level = _clean_text(rec["experience_level"])
     if level not in EXPERIENCE_LEVELS:
         level = "Unknown"
         flags.add("level_unknown")
 
-    parts = [p for p in SKILL_SPLIT.split(_clean_text(rec["skills"])) if p]
+    raw_skills = _clean_text(rec["skills"])
+    parts = [p for p in SKILL_SPLIT.split(raw_skills) if p]
     skills = list(dict.fromkeys(parts))
     if not skills:
         flags.add("skills_missing")
+    elif "; ".join(skills) != raw_skills:
+        flags.add("skills_reformatted")
 
     min_sal, max_sal, salary_flags = clean_salary_pair(rec["min_salary"], rec["max_salary"])
     flags |= salary_flags
+
+    raw_source = str(rec["source"])
+    source = _clean_text(raw_source).lower() or "unknown"
+    if source != raw_source:
+        flags.add("source_normalized")
 
     return {
         "job_id": _clean_text(rec["job_id"]),
@@ -160,6 +182,6 @@ def clean_record(rec: dict) -> dict:
         "min_salary": min_sal,
         "max_salary": max_sal,
         "salary_period": "Yearly",
-        "source": _clean_text(rec["source"]).lower() or "unknown",
+        "source": source,
         "quality_flags": ";".join(sorted(flags)),
     }
