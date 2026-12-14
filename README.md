@@ -1,4 +1,4 @@
-\# Software Job Market Trends, 2021–2026
+\# Software Job Market Trends, 2021â€“2026
 
 
 
@@ -28,7 +28,7 @@ Data notice: the dataset is synthetic. Every row is generated. The salary anchor
 
 
 
-data/raw/\*.csv → batch registry → exact-duplicate removal → row cleaning → schema checks → data/clean/jobs\_clean.csv and docs/cleaning\_report.md
+data/raw/\*.csv â†’ batch registry â†’ exact-duplicate removal â†’ row cleaning â†’ schema checks â†’ data/clean/jobs\_clean.csv and docs/cleaning\_report.md
 
 
 
