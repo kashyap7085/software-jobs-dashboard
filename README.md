@@ -1,4 +1,4 @@
-\# Software Job Market Trends, 2021-2026
+# Software Job Market Trends, 2021-2026
 
 
 
@@ -10,49 +10,49 @@ Data notice: the dataset is synthetic. Every row is generated. The salary anchor
 
 
 
-\## Status
+## Status
 
 
 
-\- Phase A (complete): ingestion, validation, cleaning, 56 tests, documentation.
+- Phase A (complete): ingestion, validation, cleaning, 56 tests, documentation.
 
-\- Phase B (planned): PostgreSQL in Docker, dbt models and tests.
+- Phase B (planned): PostgreSQL in Docker, dbt models and tests.
 
-\- Phase C (planned): CI, security scanning, pre-commit hooks.
+- Phase C (planned): CI, security scanning, pre-commit hooks.
 
-\- Phase D (planned): Power BI dashboard with row-level security.
-
-
-
-\## Pipeline
+- Phase D (planned): Power BI dashboard with row-level security.
 
 
 
-data/raw/\*.csv -> batch registry -> exact-duplicate removal -> row cleaning -> schema checks -> data/clean/jobs\_clean.csv and docs/cleaning\_report.md
+## Pipeline
 
 
 
-\- Each CSV in data/raw/ is one immutable batch, registered once with a SHA-256 hash in docs/batch\_manifest.csv.
-
-\- Changing or deleting an active batch stops the pipeline. Retired batches stay in the manifest as records.
-
-\- Every cleaning change is recorded in quality\_flags. Nothing is changed silently.
-
-\- Dates are parsed by explicit format. A batch whose numeric dates contradict the day-first or month-first convention stops the run.
+data/raw/*.csv -> batch registry -> exact-duplicate removal -> row cleaning -> schema checks -> data/clean/jobs_clean.csv and docs/cleaning_report.md
 
 
 
-See docs/design\_decisions.md for the reasoning and docs/data\_dictionary.md for the output columns.
+- Each CSV in data/raw/ is one immutable batch, registered once with a SHA-256 hash in docs/batch_manifest.csv.
+
+- Changing or deleting an active batch stops the pipeline. Retired batches stay in the manifest as records.
+
+- Every cleaning change is recorded in quality_flags. Nothing is changed silently.
+
+- Dates are parsed by explicit format. A batch whose numeric dates contradict the day-first or month-first convention stops the run.
 
 
 
-\## Run it
+See docs/design_decisions.md for the reasoning and docs/data_dictionary.md for the output columns.
 
 
 
-python -m pip install -e ".\[dev]"
+## Run it
 
-python -m software\_jobs.pipeline
+
+
+python -m pip install -e ".[dev]"
+
+python -m software_jobs.pipeline
 
 python -m pytest -v
 
@@ -62,11 +62,11 @@ python -m bandit -r src
 
 
 
-Settings can be set with environment variables (prefix SJ\_) or a local .env file. Copy .env.example to .env to start. Never commit .env.
+Settings can be set with environment variables (prefix SJ_) or a local .env file. Copy .env.example to .env to start. Never commit .env.
 
 
 
-\## Adding new data
+## Adding new data
 
 
 
@@ -74,15 +74,15 @@ Option A: generate a deterministic synthetic batch:
 
 
 
-python scripts/generate\_synthetic\_batch.py
+python scripts/generate_synthetic_batch.py
 
 
 
-Option B: add your own file. Create a CSV with the 13 raw columns, in the same order, and save it in data/raw/ with a date prefix, such as 2027-01-15\_linkedin.csv.
+Option B: add your own file. Create a CSV with the 13 raw columns, in the same order, and save it in data/raw/ with a date prefix, such as 2027-01-15_linkedin.csv.
 
 
 
-Then run python -m software\_jobs.pipeline and check the batch table in docs/cleaning\_report.md. Do not edit an existing batch file. The pipeline will reject the change.
+Then run python -m software_jobs.pipeline and check the batch table in docs/cleaning_report.md. Do not edit an existing batch file. The pipeline will reject the change.
 
 
 
@@ -90,33 +90,33 @@ To retire a batch whose provenance you cannot establish:
 
 
 
-python -m software\_jobs.batches retire FILENAME.csv --reason "why"
+python -m software_jobs.batches retire FILENAME.csv --reason "why"
 
 
 
-\## Project structure
+## Project structure
 
 
 
-\- src/software\_jobs/: pipeline code
+- src/software_jobs/: pipeline code
 
-\- tests/: pytest suite
+- tests/: pytest suite
 
-\- scripts/: synthetic data generator
+- scripts/: synthetic data generator
 
-\- data/raw/: immutable input batches (git-ignored)
+- data/raw/: immutable input batches (git-ignored)
 
-\- data/clean/: generated output (git-ignored)
+- data/clean/: generated output (git-ignored)
 
-\- docs/: batch manifest, cleaning report, data dictionary, design decisions
-
-
-
-\## Checks
+- docs/: batch manifest, cleaning report, data dictionary, design decisions
 
 
 
-\- 56 pytest tests covering parsing, cleaning rules, schema validation, batch integrity and retirement, and the end-to-end pipeline.
+## Checks
 
-\- ruff for lint, bandit for security issues in src/.
+
+
+- 56 pytest tests covering parsing, cleaning rules, schema validation, batch integrity and retirement, and the end-to-end pipeline.
+
+- ruff for lint, bandit for security issues in src/.
 
