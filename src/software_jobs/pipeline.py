@@ -19,6 +19,7 @@ REPORT_PATH = Path("docs/cleaning_report.md")
 
 def run(raw_dir: Path, manifest_path: Path, clean_path: Path, report_path: Path) -> dict:
     manifest = sync_manifest(raw_dir, manifest_path)
+    manifest = manifest[manifest["status"] == "active"].reset_index(drop=True)
     if manifest.empty:
         raise RuntimeError(f"No raw CSV batches found in {raw_dir}.")
 
