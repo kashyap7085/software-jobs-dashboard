@@ -32,3 +32,6 @@ The SQL and dbt layers are built on the cleaned, validated output. Starting with
 
 ## 11. Date formats are parsed per pattern, never guessed
 Each date pattern maps to one explicit format: dd-mm-yyyy is day-first and mm/dd/yyyy is month-first. Before a batch is cleaned, its numeric dates are checked for contradictions, and the run stops if the convention fails. Unreadable or invalid dates are left blank and flagged.
+
+## 12. Batches can be retired, not deleted
+A batch whose provenance cannot be established is marked retired in the manifest, with a reason. Its row and hash stay as a record, its file may be removed, and the pipeline skips it. Batch IDs are never reused.
