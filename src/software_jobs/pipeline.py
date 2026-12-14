@@ -1,4 +1,4 @@
-﻿"""Raw batches -> one cleaned dataset, with lineage, integrity checks, and a report."""
+"""Raw batches -> one cleaned dataset, with lineage, integrity checks, and a report."""
 
 import sys
 from collections import Counter
@@ -11,6 +11,7 @@ from software_jobs.clean_schema import CLEAN_COLUMNS, CLEAN_SCHEMA
 from software_jobs.cleaning import clean_record
 from software_jobs.config import get_settings
 from software_jobs.schemas import RAW_COLUMNS, RAW_SCHEMA
+from software_jobs.transform import check_numeric_date_conventions
 
 MANIFEST_PATH = Path("docs/batch_manifest.csv")
 REPORT_PATH = Path("docs/cleaning_report.md")
@@ -25,6 +26,7 @@ def run(raw_dir: Path, manifest_path: Path, clean_path: Path, report_path: Path)
     for _, entry in manifest.iterrows():
         batch = pd.read_csv(raw_dir / entry["file_name"], dtype=str, keep_default_na=False)
         RAW_SCHEMA.validate(batch)
+        check_numeric_date_conventions(batch["posted_date"])
         batch["batch_id"] = entry["batch_id"]
         frames.append(batch)
     combined = pd.concat(frames, ignore_index=True)

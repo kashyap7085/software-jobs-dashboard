@@ -29,3 +29,6 @@ The dataset is generated for practice. Its salary anchors come from BLS statisti
 
 ## 10. Database and dbt come after the Python layer is trustworthy
 The SQL and dbt layers are built on the cleaned, validated output. Starting with a database would mean building on data whose rules are still changing.
+
+## 11. Date formats are parsed per pattern, never guessed
+Each date pattern maps to one explicit format: dd-mm-yyyy is day-first and mm/dd/yyyy is month-first. Before a batch is cleaned, its numeric dates are checked for contradictions, and the run stops if the convention fails. Unreadable or invalid dates are left blank and flagged.
