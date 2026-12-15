@@ -38,3 +38,6 @@ A batch whose provenance cannot be established is marked retired in the manifest
 
 ## 13. Loading uses a non-superuser role, and tables are rebuilt each run
 The loader connects as jobs_loader, which owns the tables and is not a superuser. The bootstrap account jobs_admin is a superuser by design of the official PostgreSQL image and is used only for maintenance, never by the application. Power BI connects as jobs_reader, which can only SELECT. Each load runs in one transaction: it truncates and reloads the tables from the validated clean file, and records the file hash in load_runs. Tables are created if missing, so a structural change needs a migration.
+
+## 13. Loading uses a non-superuser role, and tables are rebuilt each run
+The loader connects as jobs_loader, which owns the tables and is not a superuser. The bootstrap account jobs_admin is a superuser by design of the official PostgreSQL image and is used only for maintenance, never by the application. Power BI connects as jobs_reader, which can only SELECT. Each load runs in one transaction: it truncates and reloads the tables from the validated clean file, and records the file hash in load_runs. Tables are created if missing, so a structural change needs a migration.
