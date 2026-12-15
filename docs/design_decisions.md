@@ -1,4 +1,4 @@
-﻿# Design Decisions
+# Design Decisions
 
 ## 1. Raw batches are immutable
 Each raw file is registered once with its SHA-256 hash. Editing or deleting a registered file stops the pipeline. This makes every row traceable to a fixed source file and means a rerun always produces the same output from the same inputs.
@@ -35,9 +35,6 @@ Each date pattern maps to one explicit format: dd-mm-yyyy is day-first and mm/dd
 
 ## 12. Batches can be retired, not deleted
 A batch whose provenance cannot be established is marked retired in the manifest, with a reason. Its row and hash stay as a record, its file may be removed, and the pipeline skips it. Batch IDs are never reused.
-
-## 13. Loading uses a non-superuser role, and tables are rebuilt each run
-The loader connects as jobs_loader, which owns the tables and is not a superuser. The bootstrap account jobs_admin is a superuser by design of the official PostgreSQL image and is used only for maintenance, never by the application. Power BI connects as jobs_reader, which can only SELECT. Each load runs in one transaction: it truncates and reloads the tables from the validated clean file, and records the file hash in load_runs. Tables are created if missing, so a structural change needs a migration.
 
 ## 13. Loading uses a non-superuser role, and tables are rebuilt each run
 The loader connects as jobs_loader, which owns the tables and is not a superuser. The bootstrap account jobs_admin is a superuser by design of the official PostgreSQL image and is used only for maintenance, never by the application. Power BI connects as jobs_reader, which can only SELECT. Each load runs in one transaction: it truncates and reloads the tables from the validated clean file, and records the file hash in load_runs. Tables are created if missing, so a structural change needs a migration.
