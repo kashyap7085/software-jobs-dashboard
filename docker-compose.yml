@@ -6,6 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_READONLY_PASSWORD: ${POSTGRES_READONLY_PASSWORD}
+      POSTGRES_LOADER_PASSWORD: ${POSTGRES_LOADER_PASSWORD}
     ports:
       # Bound to localhost only, so the database is not reachable from other machines
       - "127.0.0.1:${PG_HOST_PORT:-5432}:5432"
