@@ -13,6 +13,10 @@ models:
         description: "Number of postings in the year."
         tests:
           - not_null
+      - name: avg_min_salary
+        description: "Average of each posting's minimum salary. Postings without a range are excluded."
+      - name: avg_max_salary
+        description: "Average of each posting's maximum salary. Postings without a range are excluded."
       - name: remote_pct
         description: "Share of postings marked Remote, in percent."
       - name: avg_mid_salary

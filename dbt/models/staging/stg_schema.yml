@@ -13,6 +13,16 @@ models:
         description: "Posting date. Null when the raw date could not be read."
       - name: year
         description: "Calendar year of posted_date."
+      - name: quarter
+        description: "Calendar quarter of posted_date, Q1 to Q4."
+      - name: job_title
+        description: "Standardized job title. Whitespace, casing, and known typos are fixed."
+      - name: company
+        description: "Employer name. Unknown when missing in the source."
+      - name: city
+        description: "Canonical city name. Remote for remote roles."
+      - name: state
+        description: "Two-letter state code, US for remote roles, or Unknown."
       - name: work_setup
         description: "Remote, Hybrid, Onsite, or Unknown."
         tests:
@@ -25,10 +35,22 @@ models:
           - accepted_values:
               arguments:
                 values: ["Entry", "Mid", "Senior", "Lead/Manager", "Unknown"]
+      - name: skills
+        description: "Semicolon-separated, de-duplicated skill list as stored in the clean file."
+      - name: min_salary
+        description: "Lower bound of the salary range, USD per year. Null when unknown."
+      - name: max_salary
+        description: "Upper bound of the salary range, USD per year. Null when unknown."
       - name: mid_salary
         description: "Midpoint of min and max salary. Null unless both are present. Never estimated."
+      - name: salary_period
+        description: "Always Yearly after cleaning."
+      - name: source
+        description: "Lowercase source name, such as linkedin or indeed."
       - name: quality_flags
         description: "Every cleaning change applied to this row, semicolon-separated. Blank when none."
+      - name: source_batch
+        description: "Batch ID (B001, B002, ...) the row was kept from."
 
   - name: stg_job_skills
     description: "Job and skill pairs. One row per job_id and skill."
