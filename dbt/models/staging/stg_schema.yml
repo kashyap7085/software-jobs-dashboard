@@ -2,27 +2,39 @@ version: 2
 
 models:
   - name: stg_jobs
-    description: "Job postings, one row per job_id. Mirrors the raw jobs table."
+    description: "Job postings, one row per job_id. Mirrors the raw jobs table and adds mid_salary."
     columns:
       - name: job_id
+        description: "Unique job identifier."
         tests:
           - unique
           - not_null
+      - name: posted_date
+        description: "Posting date. Null when the raw date could not be read."
+      - name: year
+        description: "Calendar year of posted_date."
       - name: work_setup
+        description: "Remote, Hybrid, Onsite, or Unknown."
         tests:
           - accepted_values:
               arguments:
                 values: ["Remote", "Hybrid", "Onsite", "Unknown"]
       - name: experience_level
+        description: "Seniority as recorded in the source."
         tests:
           - accepted_values:
               arguments:
                 values: ["Entry", "Mid", "Senior", "Lead/Manager", "Unknown"]
+      - name: mid_salary
+        description: "Midpoint of min and max salary. Null unless both are present. Never estimated."
+      - name: quality_flags
+        description: "Every cleaning change applied to this row, semicolon-separated. Blank when none."
 
   - name: stg_job_skills
     description: "Job and skill pairs. One row per job_id and skill."
     columns:
       - name: job_id
+        description: "Job the skill belongs to."
         tests:
           - not_null
           - relationships:
@@ -30,5 +42,6 @@ models:
                 to: ref('stg_jobs')
                 field: job_id
       - name: skill
+        description: "One skill named in the job posting."
         tests:
           - not_null

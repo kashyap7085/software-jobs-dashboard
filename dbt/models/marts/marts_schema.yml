@@ -5,32 +5,47 @@ models:
     description: "Postings, remote share, and salaries per year. Feeds the trend page."
     columns:
       - name: year
+        description: "Calendar year."
         tests:
           - unique
           - not_null
       - name: postings
+        description: "Number of postings in the year."
         tests:
           - not_null
+      - name: remote_pct
+        description: "Share of postings marked Remote, in percent."
+      - name: avg_mid_salary
+        description: "Average of each posting's salary midpoint. Postings without a range are excluded."
+      - name: postings_with_salary
+        description: "Postings in the year that have a salary midpoint."
 
   - name: mart_skill_trends
-    description: "Skill mentions per year, with share of that year's postings."
+    description: "Skill mentions per year, with each skill's share of that year's postings."
     columns:
       - name: skill
+        description: "Skill name."
         tests:
           - not_null
+      - name: share_of_postings_pct
+        description: "Mentions as a percent of all postings in the year. Between 0 and 100."
 
   - name: mart_salary_by_level
-    description: "Salary ranges by experience level and year. Only postings with both bounds."
+    description: "Salary ranges by experience level and year. Only postings with both bounds are counted."
     columns:
       - name: experience_level
+        description: "Seniority level."
         tests:
           - accepted_values:
               arguments:
                 values: ["Entry", "Mid", "Senior", "Lead/Manager", "Unknown"]
+      - name: postings_with_range
+        description: "Postings with both min and max salary."
 
   - name: mart_geography
     description: "Postings by city, state, and work setup."
     columns:
       - name: postings
+        description: "Number of postings in this city, state, and work-setup group."
         tests:
           - not_null
