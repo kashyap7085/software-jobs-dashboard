@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: mart_postings_by_year
+    description: "Postings, remote share, and salaries per year. Feeds the trend page."
+    columns:
+      - name: year
+        tests:
+          - unique
+          - not_null
+      - name: postings
+        tests:
+          - not_null
+
+  - name: mart_skill_trends
+    description: "Skill mentions per year, with share of that year's postings."
+    columns:
+      - name: skill
+        tests:
+          - not_null
+
+  - name: mart_salary_by_level
+    description: "Salary ranges by experience level and year. Only postings with both bounds."
+    columns:
+      - name: experience_level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Entry", "Mid", "Senior", "Lead/Manager", "Unknown"]
+
+  - name: mart_geography
+    description: "Postings by city, state, and work setup."
+    columns:
+      - name: postings
+        tests:
+          - not_null

@@ -7,3 +7,6 @@ __pycache__/
 data/
 docs/*.xlsx
 *.egg-info/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/

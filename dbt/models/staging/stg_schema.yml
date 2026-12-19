@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: "Job postings, one row per job_id. Mirrors the raw jobs table."
+    columns:
+      - name: job_id
+        tests:
+          - unique
+          - not_null
+      - name: work_setup
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Remote", "Hybrid", "Onsite", "Unknown"]
+      - name: experience_level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Entry", "Mid", "Senior", "Lead/Manager", "Unknown"]
+
+  - name: stg_job_skills
+    description: "Job and skill pairs. One row per job_id and skill."
+    columns:
+      - name: job_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jobs')
+                field: job_id
+      - name: skill
+        tests:
+          - not_null
