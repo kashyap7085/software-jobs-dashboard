@@ -16,7 +16,7 @@ Data notice: the dataset is synthetic. Every row is generated. The salary anchor
 
 - Phase A (complete): ingestion, validation, cleaning, 56 tests, documentation.
 
-- Phase B (planned): PostgreSQL in Docker, dbt models and tests.
+- Phase B (complete, tag phase-b-complete): PostgreSQL in Docker with separate loader and read-only roles, a dbt project with 2 staging views and 4 mart tables, and 20 data tests plus source freshness. Verified by a full rebuild from zero.
 
 - Phase C (planned): CI, security scanning, pre-commit hooks.
 
