@@ -11,4 +11,8 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<EO
   GRANT USAGE, CREATE ON SCHEMA public TO jobs_loader;
   GRANT USAGE ON SCHEMA public TO jobs_reader;
   ALTER DEFAULT PRIVILEGES FOR ROLE jobs_loader IN SCHEMA public GRANT SELECT ON TABLES TO jobs_reader;
+  GRANT CREATE ON DATABASE $POSTGRES_DB TO jobs_loader;
+  CREATE SCHEMA IF NOT EXISTS analytics AUTHORIZATION jobs_loader;
+  GRANT USAGE ON SCHEMA analytics TO jobs_reader;
+  ALTER DEFAULT PRIVILEGES FOR ROLE jobs_loader IN SCHEMA analytics GRANT SELECT ON TABLES TO jobs_reader;
 EOSQL
