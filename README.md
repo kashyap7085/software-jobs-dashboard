@@ -120,3 +120,41 @@ python -m software_jobs.batches retire FILENAME.csv --reason "why"
 
 - ruff for lint, bandit for security issues in src/.
 
+
+## Power BI dashboard
+
+The report has four pages, built on the analytics marts in PostgreSQL. The report file itself (powerbi/software_jobs_dashboard.pbix) is kept out of Git, so the screenshots below show what it contains.
+
+### Overview
+
+![Overview](docs/dashboard/overview.png)
+
+- Total postings, 2021 to 2026: 60,000
+- Postings in 2026: 9,472, up 8.9% on 8,696 in 2025
+- Remote share: 26.9% in 2021, falling to 12.6% in 2026
+
+### Salary
+
+![Salary](docs/dashboard/salary.png)
+
+- Average salary midpoint by level: Entry 109,330; Mid 148,152; Senior 194,527; Lead/Manager 242,217
+- Average salary midpoint rises each year, from 146,804 in 2021 to 179,614 in 2026
+
+### Skills
+
+![Skills](docs/dashboard/skills.png)
+
+- In 2021, AWS appears in 41.0% of postings, SQL in 40.0%, and Python in 39.9%
+- A year slicer shows how each skill's share changes
+
+### Geography
+
+![Geography](docs/dashboard/geography.png)
+
+- Postings are spread almost evenly across the 12 real cities: 4,290 to 4,439 each
+- Remote jobs are counted under their work setting, not as a city
+
+### Data notes
+
+- The dataset is synthetic. The salary anchors come from BLS May 2025 software developer wage data, but the trends are the generator's assumptions, not market findings.
+- Skill shares near 40% reflect the generator's small skill lists.
