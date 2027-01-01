@@ -1,3 +1,4 @@
 batch_id,file_name,sha256,row_count,registered_at,status,note
 B001,2026-12-10_original.csv,d7c200fbecb8d5ea6b991f12ff9c62db0fd84f955a53006189f41b70e9c8e056,65634,2026-12-12T11:33:20+00:00,retired,Provenance unknown; file was modified after its first recorded size. Replaced by a regenerated synthetic batch.
-B002,2026-12-14_synthetic.csv,de6e78489de9b6356b446e988180a5833c1162eb16fb08ed0bc28756b50b4df3,60600,2026-12-14T08:23:54+00:00,active,
+B002,2026-12-14_synthetic.csv,de6e78489de9b6356b446e988180a5833c1162eb16fb08ed0bc28756b50b4df3,60600,2026-12-14T08:23:54+00:00,retired,Generator placed Remote as a city on onsite and hybrid jobs. Replaced by corrected batch.
+B003,2026-12-31_synthetic.csv,d0074ec14399ebc1321acb3c5986da8ef41dc26cf9fe02d5da426060c7442ed8,60600,2026-12-31T06:35:21+00:00,active,
