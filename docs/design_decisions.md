@@ -38,3 +38,6 @@ A batch whose provenance cannot be established is marked retired in the manifest
 
 ## 13. Loading uses a non-superuser role, and tables are rebuilt each run
 The loader connects as jobs_loader, which owns the tables and is not a superuser. The bootstrap account jobs_admin is a superuser by design of the official PostgreSQL image and is used only for maintenance, never by the application. Power BI connects as jobs_reader, which can only SELECT. Each load runs in one transaction: it truncates and reloads the tables from the validated clean file, and records the file hash in load_runs. Tables are created if missing, so a structural change needs a migration.
+
+## 14. A job labeled city Remote must have work setup Remote
+The generator first assigned Remote as a city to onsite and hybrid jobs, a combination that cannot occur in real postings. Batch B002 was retired with that reason. The corrected batch, registered as B003, removes the cause. The cleaning step now flags any Remote city with a non-Remote label as work_setup_conflict and sets the setting to Unknown, rather than guessing. A dbt test enforces the rule on every build.
