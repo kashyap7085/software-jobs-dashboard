@@ -1,4 +1,4 @@
-﻿"""Row-level cleaning rules. Every change, including normalizations, is recorded in quality_flags."""
+"""Row-level cleaning rules. Every change, including normalizations, is recorded in quality_flags."""
 
 import re
 
@@ -141,6 +141,9 @@ def clean_record(rec: dict) -> dict:
 
     raw_setup = str(rec["work_setup"])
     work_setup = standardize_work_setup(raw_setup)
+    if city == "Remote" and work_setup != "Remote":
+        work_setup = "Unknown"
+        flags.add("work_setup_conflict")
     if work_setup == "Unknown":
         flags.add("work_setup_unknown")
     elif work_setup != raw_setup:

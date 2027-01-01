@@ -1,4 +1,4 @@
-﻿"""Generate a deterministic synthetic raw batch. Standard library only.
+"""Generate a deterministic synthetic raw batch. Standard library only.
 
 Run from the project root:  python scripts/generate_synthetic_batch.py
 The same seed always produces the same file and hash. The script refuses to
@@ -15,7 +15,7 @@ from pathlib import Path
 SEED = 20261214
 ROWS = 60_000
 EXACT_DUPLICATES = 600
-OUT = Path("data/raw/2026-12-14_synthetic.csv")
+OUT = Path("data/raw/2026-12-31_synthetic.csv")
 
 COLUMNS = [
     "job_id", "posted_date", "job_title", "company", "city", "state", "work_setup",
@@ -93,7 +93,7 @@ def make_row(i: int, rng: random.Random) -> dict:
 
     title = rng.choices(list(TITLES), weights=[w for w, _ in TITLES.values()])[0]
     level = rng.choices(list(LEVEL_WEIGHT), weights=list(LEVEL_WEIGHT.values()))[0]
-    city, state, mult = rng.choice(CITIES)
+    city, state, mult = rng.choice([c for c in CITIES if c[0] != "Remote"])
 
     roll = rng.random()
     if roll < REMOTE_SHARE[year] * 0.5:

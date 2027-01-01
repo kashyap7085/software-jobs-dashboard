@@ -84,3 +84,8 @@ def test_unparseable_date_is_flagged():
 def test_clean_record_passes_clean_schema():
     df = pd.DataFrame([clean_record(_raw())], columns=CLEAN_COLUMNS)
     CLEAN_SCHEMA.validate(df)
+
+def test_remote_city_with_non_remote_label_is_flagged_as_conflict():
+    out = clean_record(_raw(city="Remote", state="US", work_setup="On-site"))
+    assert out["work_setup"] == "Unknown"
+    assert "work_setup_conflict" in _flags(out)
